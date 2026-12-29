@@ -45,8 +45,8 @@
 <hr><h3>بيانات الدفعة</h3><label>رقم التشغيلة<input id="pBatch"></label>
 <div class="row"><label>تاريخ الانتهاء<input id="pExpiry" type="month"></label><label>الكمية بالعلبة<input id="pQty" type="number" min="0" required></label></div>
 <div class="row"><label>سعر شراء العلبة<input id="pCost" type="number" min="0" required></label><label>سعر البيع للعلبة<input id="pPrice" type="number" min="0" required></label></div>
-<div class="row"><button value="cancel" class="secondary">إلغاء</button><button id="saveProductBtn" value="default" class="primary">حفظ</button></div></form></dialog>
-<dialog id="customerDialog"><form method="dialog" id="customerForm"><h2>إضافة زبون</h2><label>اسم الصيدلية / المذخر<input id="cName" required></label><label>اسم الشخص<input id="cPerson"></label><label>الهاتف<input id="cPhone" inputmode="tel"></label><label>العنوان<input id="cAddress"></label><div class="row"><button value="cancel" class="secondary">إلغاء</button><button id="saveCustomerBtn" value="default" class="primary">حفظ</button></div></form></dialog>
+<div class="row"><button type="button" class="secondary" onclick="this.closest('dialog').close()">إلغاء</button><button id="saveProductBtn" value="default" class="primary">حفظ</button></div></form></dialog>
+<dialog id="customerDialog"><form method="dialog" id="customerForm"><h2>إضافة زبون</h2><label>اسم الصيدلية / المذخر<input id="cName" required></label><label>اسم الشخص<input id="cPerson"></label><label>الهاتف<input id="cPhone" inputmode="tel"></label><label>العنوان<input id="cAddress"></label><div class="row"><button type="button" class="secondary" onclick="this.closest('dialog').close()">إلغاء</button><button id="saveCustomerBtn" value="default" class="primary">حفظ</button></div></form></dialog>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
 </body></html>
