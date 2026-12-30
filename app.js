@@ -77,13 +77,15 @@ const info=[['صيدلية',customerName(x.customerId)],['فاتورة','مبي�
 info.forEach(([k,v],i)=>{const px=W-M-bw*(i%3+1),py=220+Math.floor(i/3)*52;box(px,py,bw-6,46);text(k+' : '+v,px+bw-20,py+23,bw-30,22,false,'#111','right')});
 let y=340;row(heads,y,44,c);y+=44;
 x.lines.slice(p*per,(p+1)*per).forEach((l,i)=>{row([p*per+i+1,l.name,l.form||'',l.company||'',l.qty,l.batch||'',(l.expiry||'').replace('-','/'),num(l.price),num(l.qty*l.price)],y,30,null);y+=30});
-if(p===count-1){y+=10;const line=t=>{box(M,y,W-2*M,40);text(t,W-M-15,y+20,W-2*M-30,23,false,'#111','right');y+=44};
-line('مجموع الكمية : '+x.lines.reduce((a,l)=>a+l.qty,0)+'    |    المجموع : '+num(x.subtotal));if(x.discount)line('الخصم : '+x.discount+'%');line('الإجمالي : '+num(x.total));line('فقط '+words(x.total)+' دينار عراقي لا غير');
+if(p===count-1){const end=Math.max(y,land?y:H-690);let r=W-M;wid.forEach(w=>{r-=w;box(r,y,w,end-y)});y=end;
+row(['','المجموع','','',x.lines.reduce((a,l)=>a+l.qty,0),'','','',num(x.subtotal)],y,44,c);y+=54;
+const line=t=>{box(M,y,W-2*M,40);text(t,W-M-15,y+20,W-2*M-30,23,false,'#111','right');y+=44};
+if(x.discount)line('الخصم : '+x.discount+'%');line('الإجمالي : '+num(x.total));line('فقط '+words(x.total)+' دينار عراقي لا غير');
 if(x.prevDebt!==undefined){line('الدين السابق : '+num(x.prevDebt));line('الدين الكلي : '+num(x.prevDebt+(x.payType==='نقد'?0:x.total)))}
 [s.officeInfo,s.terms].filter(Boolean).forEach(t=>{y+=15;text(t,W-M,y,W-2*M,22,false,'#111','right');y+=20})}
 const by=H-160;g.setLineDash([8,6]);box(W-M-280,by,280,100);g.setLineDash([]);text('ختم وتوقيع المشتري',W-M-15,by+22,250,20,false,'#111','right');
 const P={0:'nnnwwnwnn',1:'wnnwnnnnw',2:'nnwwnnnnw',3:'wnwwnnnnn',4:'nnnwwnnnw',5:'wnnwwnnnn',6:'nnwwwnnnn',7:'nnnwnnwnw',8:'wnnwnnwnn',9:'nnwwnnwnn','*':'nwnnwnwnn'};let bx=M+20;g.fillStyle='#000';for(const ch of '*'+String(x.no).replace(/\D/g,'')+'*'){[...P[ch]].forEach((w,i)=>{const n=w==='w'?7:3;if(i%2===0)g.fillRect(bx,by,n,75);bx+=n});bx+=3}
-text(x.no,(M+20+bx)/2,by+95,200,20);text(`صفحة ${p+1} من ${count}`,W/2,H-30,300,18);pages.push(cv)}
+text(x.no,(M+20+bx)/2,by+95,200,20);text(`صفحة ${p+1} من ${count}`,W/2,H-30,300,18);text('تاريخ الطباعة: '+today(),M,H-30,300,18,false,'#111','left');pages.push(cv)}
 return pages}
 function pdfFromCanvases(pages,name){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const add=d=>{const b=typeof d==='string'?enc.encode(d):d;parts.push(b);len+=b.length},obj=(n,head,stream)=>{offs[n]=len;add(`${n} 0 obj\n${head}\n`);if(stream){add('stream\n');add(stream);add('\nendstream\n')}add('endobj\n')};
 add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
@@ -127,7 +129,7 @@ if(old.payType==='نقد')state.payments.push({id:id(),customerId:cid,invoiceId:
 endEdit();save();toast('تم تعديل الفاتورة');printInvoice(old.id)}
 {const sb=$('saveInvoiceBtn'),os=sb.onclick;sb.onclick=e=>editing?saveEdit():os(e);
 const ab=$('addLineBtn'),oa=ab.onclick;ab.onclick=e=>{const b=state.products.find(p=>p.id===$('invoiceProduct').value)?.batches.find(x=>x.id===$('invoiceBatch').value);if(!editing||!b)return oa(e);const extra=origQty(b.id);b.qty+=extra;try{oa(e)}finally{b.qty-=extra}}}
-const basePrint=printInvoice;printInvoice=function(iid){basePrint(iid);const bar=$('printBar');if(!bar)return;const btn=document.createElement('button');btn.type='button';btn.textContent='✏️ تعديل';btn.onclick=()=>editInvoice(iid);bar.appendChild(btn)};
+const basePrint=printInvoice;printInvoice=function(iid){basePrint(iid);const bar=$('printBar');if(!bar)return;const btn=document.createElement('button');btn.type='button';btn.textContent='✏️ تعديل';btn.onclick=()=>editInvoice(iid);const sh=document.createElement('button');sh.type='button';sh.textContent='📤 مشاركة PDF';sh.onclick=()=>shareInvoice(iid);bar.append(sh,btn);bar.style.flexWrap='wrap'};
 
 function stockDelete(){const d=document.createElement('dialog'),rows=state.products.flatMap(p=>(p.batches.length?p.batches:[{id:'',qty:0}]).map(b=>({p,b})));if(!rows.length){toast('المخزون فارغ');return}
 d.innerHTML=`<h3>حذف من المخزون</h3><label><input type="checkbox" id="allStock"> تحديد الكل</label><div style="max-height:50vh;overflow:auto">${rows.map((r,i)=>`<label style="display:block;margin:10px 0"><input type="checkbox" class="pick" value="${i}"> ${esc(r.p.name)} · وجبة ${esc(r.b.batch||'—')} · ${r.b.qty}</label>`).join('')}</div><button type="button" class="full danger">حذف المحدد</button><button type="button" class="full secondary">إلغاء</button>`;
