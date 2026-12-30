@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Pharma Office</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="lockScreen" class="lockscreen" hidden>
+  <div class="lockcard"><div class="lockbrand">💊 Pharma Office</div><h1 id="pinTitle">حماية التطبيق</h1><p id="pinHint" class="muted">رمز دخول من 6 أرقام</p><form id="pinForm"><label>رمز PIN<input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required></label><button id="pinSubmit" class="primary full" type="submit">فتح التطبيق</button><p id="pinError" class="pinerror" role="alert"></p></form><small>يُحفظ الرمز بصورة مشتقة على هذا الهاتف. قفل PIN حاجز دخول محلي وليس تشفيراً لقاعدة البيانات.</small></div>
+</div>
+<header><div><div class="brand">💊 Pharma Office</div><small>نظام إدارة مكتب الأدوية</small></div><span id="connection" class="pill">تخزين محلي</span></header>
+<main>
+<section id="dashboard" class="view active">
+<h1>لوحة التحكم</h1><div class="stats">
+<article><small>عدد المواد</small><b id="statProducts">0</b></article>
+<article><small>قيمة المخزون بالتكلفة</small><b id="statStock">0 د.ع</b></article>
+<article><small>ديون الزبائن</small><b id="statDebt">0 د.ع</b></article>
+<article><small>مبيعات اليوم</small><b id="statSales">0 د.ع</b></article></div>
+<div class="actions"><button data-view="products">📦 المخزون</button><button data-view="invoice">🧾 فاتورة جديدة</button><button data-view="customers">👥 الزبائن</button><button data-view="reports">📊 التقارير</button></div>
+<div class="panel"><h3>تنبيهات المخزون</h3><div id="alerts" class="muted">لا توجد بيانات بعد.</div></div>
+</section>
+<section id="products" class="view"><div class="heading"><h1>المخزون</h1><button id="addProductBtn">＋ إضافة مادة</button></div><input id="productSearch" placeholder="ابحث باسم الدواء أو الشركة..."><div id="productList"></div></section>
+<section id="customers" class="view"><div class="heading"><h1>الزبائن</h1><button id="addCustomerBtn">＋ إضافة زبون</button></div><input id="customerSearch" placeholder="ابحث عن صيدلية أو مذخر..."><div id="customerList"></div><div class="panel"><h3>كشف حساب زبون</h3><label>الزبون<select id="statementCustomer"></select></label><div class="row"><label>من تاريخ<input id="statementFrom" type="date"></label><label>إلى تاريخ<input id="statementTo" type="date"></label></div><button id="statementBtn" class="full">عرض كشف الحساب</button><div id="statementResult"></div></div></section>
+<section id="invoice" class="view"><h1>فاتورة بيع جديدة</h1>
+<label>الزبون<select id="invoiceCustomer"><option value="">اختر الزبون</option></select></label>
+<div class="row"><label>رقم الفاتورة<input id="invoiceNo" readonly></label><label>التاريخ<input id="invoiceDate" type="date"></label></div>
+<div class="row"><label>نوع الدفع<select id="payType"><option>آجل</option><option>نقد</option></select></label><label>الكاشير<input id="cashier"></label><label>المندوب<input id="salesRep"></label></div><div class="panel"><h3>إضافة مادة</h3><label>الدواء<select id="invoiceProduct"><option value="">اختر الدواء</option></select></label><label>الدفعة / الصلاحية<select id="invoiceBatch"><option value="">اختر الدفعة</option></select></label><div class="row"><label>الكمية<input id="invoiceQty" type="number" min="1" value="1"></label><label>سعر البيع للعلبة<input id="invoicePrice" type="number" min="0"></label></div><button id="addLineBtn" class="full">إضافة إلى الفاتورة</button></div>
+<div id="invoiceLines"></div>
+<div class="panel"><div class="row"><label>الخصم %<input id="discount" type="number" min="0" max="100" value="0"></label><div class="totalbox">الصافي<b id="invoiceTotal">0 د.ع</b></div></div><button id="saveInvoiceBtn" class="full primary">حفظ الفاتورة وخصم المخزون</button></div>
+</section>
+<section id="reports" class="view"><h1>التقارير والنسخ الاحتياطي</h1><div id="reportContent" class="panel"></div>
+<div class="panel"><h3>النسخ الاحتياطي</h3><p id="backupStatus" class="muted">لم يتم التحقق من النسخ الاحتياطية بعد.</p><button id="exportBtn" class="full">⬇ تصدير نسخة احتياطية إلى الملفات</button><label class="filelabel">استعادة نسخة احتياطية<input type="file" id="importFile" accept="application/json"></label></div>
+<div class="panel"><h3>المرتجعات</h3><label>الفاتورة<select id="returnInvoice"></select></label><button id="returnBtn" class="full danger">إرجاع فاتورة كاملة إلى المخزون</button><p class="muted">الإرجاع الكامل يسجل حركة مرتجع ويعيد كميات الفاتورة إلى المخزون. راجع الفاتورة قبل التأكيد.</p></div>
+<div class="panel"><h3>إعدادات الفاتورة والطباعة</h3><label>اسم المكتب<input id="officeName" placeholder="اسم المكتب"></label><label>معلومات المكتب<input id="officeInfo" placeholder="الهاتف والعنوان"></label><label>السطر الثاني تحت الاسم<input id="officeSub" placeholder="لبيع وتوزيع الأدوية"></label><label>ملاحظات أسفل الفاتورة<input id="terms" placeholder="شروط التسديد والإرجاع"></label><label>شعار المكتب<input type="file" id="logoFile" accept="image/*"></label><div class="row"><label>لون التطبيق<input type="color" id="appColor"></label><label>لون الفاتورة<input type="color" id="invoiceColor"></label></div><label>اتجاه الطباعة<select id="printOrientation"><option value="portrait">طولي</option><option value="landscape">عرضي</option></select></label><label>حجم الورق<select id="paperSize"><option value="A4">A4</option><option value="A5">A5</option><option value="80mm">حراري 80mm</option></select></label><button id="saveSettingsBtn" class="full primary">حفظ الإعدادات</button></div></section>
+<section id="history" class="view"><h1>الفواتير</h1><div id="invoiceHistory"></div></section>
+</main>
+<nav><button data-view="dashboard">الرئيسية</button><button data-view="products">المخزون</button><button data-view="invoice">بيع</button><button data-view="customers">الزبائن</button><button data-view="history">الفواتير</button></nav>
+<dialog id="productDialog"><form method="dialog" id="productForm"><h2>إضافة مادة / دفعة</h2><input type="hidden" id="editProductId">
+<label>اسم الدواء بالإنجليزية<input id="pName" required placeholder="Augmentin 1g"></label>
+<label>الشكل الدوائي<input id="pForm" placeholder="Tablets / Syrup / Drops / Ampoules"></label>
+<label>الشركة المصنعة<input id="pCompany"></label>
+<label>باركود (اختياري)<input id="pBarcode"></label>
+<hr><h3>بيانات الدفعة</h3><label>رقم التشغيلة<input id="pBatch"></label>
+<div class="row"><label>تاريخ الانتهاء<input id="pExpiry" type="month"></label><label>الكمية بالعلبة<input id="pQty" type="number" min="0" required></label></div>
+<div class="row"><label>سعر شراء العلبة<input id="pCost" type="number" min="0" required></label><label>سعر البيع للعلبة<input id="pPrice" type="number" min="0" required></label></div>
+<div class="row"><button type="button" class="secondary" onclick="this.closest('dialog').close()">إلغاء</button><button id="saveProductBtn" value="default" class="primary">حفظ</button></div></form></dialog>
+<dialog id="customerDialog"><form method="dialog" id="customerForm"><h2>إضافة زبون</h2><label>اسم الصيدلية / المذخر<input id="cName" required></label><label>اسم الشخص<input id="cPerson"></label><label>الهاتف<input id="cPhone" inputmode="tel"></label><label>العنوان<input id="cAddress"></label><div class="row"><button type="button" class="secondary" onclick="this.closest('dialog').close()">إلغاء</button><button id="saveCustomerBtn" value="default" class="primary">حفظ</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
