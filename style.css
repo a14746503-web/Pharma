@@ -2,3 +2,14 @@
 .lockscreen{position:fixed;inset:0;z-index:20;background:#f3f6f5;display:grid;place-items:center;padding:22px}.lockscreen[hidden]{display:none}.lockcard{width:min(100%,420px);background:#fff;border:1px solid #dce8e2;border-radius:22px;padding:24px;box-shadow:0 12px 40px #173d3418}.lockbrand{font-weight:800;font-size:21px;color:#16483e}.lockcard h1{margin:24px 0 8px}.lockcard small{display:block;line-height:1.6;margin-top:18px}.pinerror{color:#b42318;min-height:20px;font-size:13px}
 
 .tablewrap{width:100%;overflow-x:auto;margin:12px 0}.tablewrap table{width:100%;border-collapse:collapse;min-width:540px;background:#fff}.tablewrap td,.tablewrap th{border:1px solid #dce6e1;padding:8px;font-size:12px;text-align:right}.panel .danger{margin-top:8px}
+
+body,button,input,select{font-family:Cairo,-apple-system,Tahoma,sans-serif}
+body{background:#f6f7fb}header{border-radius:0 0 22px 22px;padding:calc(14px + env(safe-area-inset-top)) 18px 16px}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats article,.panel,.item{border:0;border-radius:20px;box-shadow:0 4px 16px #1b2a4a10}
+.stats article:nth-child(1){background:#eaf4ff;color:#155a9c}.stats article:nth-child(2){background:#e9f8ef;color:#19704a}.stats article:nth-child(3){background:#fff0ee;color:#a83a30}.stats article:nth-child(4){background:#f4efff;color:#5b3ea8}.stats small{color:inherit;font-weight:600}.stats b{font-size:21px}
+.actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;border:0;border-radius:22px;box-shadow:0 4px 16px #1b2a4a10}
+.actions button:nth-child(1) .ic{color:#1677c8}.actions button:nth-child(2) .ic{color:#178a57}.actions button:nth-child(3) .ic{color:#c7601b}.actions button:nth-child(4) .ic{color:#7048c4}.actions .ic{width:32px;height:32px}
+button{border-radius:14px}input,select{border-radius:14px}
+nav{border:0;border-radius:22px 22px 0 0;box-shadow:0 -4px 20px #1b2a4a14}nav button{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;color:#6b7785}nav button:active,nav button.active{color:#111;background:#eef1f6}
+header small{color:#fff;opacity:.85}
